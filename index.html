@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HAKNIM Math Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">∑</span>
+      <div>
+        <span class="logo-name">HAKNIM</span>
+        <span class="logo-sub">Math Studio</span>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn active" data-tab="board">📐 Board</button>
+      <button class="nav-btn" data-tab="calculator">🧮 Calculator</button>
+      <button class="nav-btn" data-tab="graph">📈 Graph</button>
+      <button class="nav-btn" data-tab="quiz">📝 Quiz</button>
+      <button class="nav-btn" data-tab="ai">🤖 AI Tutor</button>
+    </nav>
+    <div class="level-select">
+      <select id="levelSelect">
+        <option value="primary">Primary</option>
+        <option value="jss">JSS</option>
+        <option value="sss" selected>SSS</option>
+        <option value="university">University</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- ===== BOARD TAB ===== -->
+    <section class="tab-panel active" id="tab-board">
+      <div class="panel-header">
+        <h2>Interactive Whiteboard</h2>
+        <div class="board-tools">
+          <button class="tool-btn active" id="tool-pen" title="Pen (P)">✏️</button>
+          <button class="tool-btn" id="tool-eraser" title="Eraser (E)">🧹</button>
+          <button class="tool-btn" id="tool-text" title="Text (T)">T</button>
+          <button class="tool-btn" id="tool-line" title="Line">╱</button>
+          <button class="tool-btn" id="tool-rect" title="Rectangle">▭</button>
+          <button class="tool-btn" id="tool-circle" title="Circle">○</button>
+          <div class="tool-divider"></div>
+          <input type="color" id="colorPicker" value="#f0c040" title="Color" />
+          <input type="range" id="brushSize" min="1" max="30" value="4" title="Brush size" />
+          <div class="tool-divider"></div>
+          <button class="tool-btn solve-btn" id="solveHandwriting" title="Solve what's on the board with AI">🪄 Solve</button>
+          <div class="tool-divider"></div>
+          <button class="tool-btn" id="clearBoard" title="Clear">🗑️</button>
+          <button class="tool-btn" id="undoBoard" title="Undo (Ctrl+Z)">↩️</button>
+          <button class="tool-btn" id="downloadBoard" title="Download">💾</button>
+        </div>
+      </div>
+      <div class="board-wrap">
+        <canvas id="whiteboard"></canvas>
+        <!-- AI solve overlay -->
+        <div id="solveOverlay" class="solve-overlay hidden">
+          <div class="solve-card">
+            <div class="solve-card-header">
+              <span>🪄 AI Math Solver</span>
+              <button id="closeSolve">✕</button>
+            </div>
+            <div class="solve-card-body" id="solveBody">
+              <div class="solve-loading"><div class="spinner"></div><span>Reading your handwriting…</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CALCULATOR TAB ===== -->
+    <section class="tab-panel" id="tab-calculator">
+      <div class="panel-header">
+        <h2>Scientific Calculator</h2>
+      </div>
+      <div class="calc-wrap">
+        <div class="calculator">
+          <div class="calc-display">
+            <div class="calc-expr" id="calcExpr"></div>
+            <div class="calc-result" id="calcResult">0</div>
+          </div>
+          <div class="calc-grid">
+            <!-- Row 1 -->
+            <button class="calc-btn fn" data-val="sin(">sin</button>
+            <button class="calc-btn fn" data-val="cos(">cos</button>
+            <button class="calc-btn fn" data-val="tan(">tan</button>
+            <button class="calc-btn fn" data-val="Math.log(">ln</button>
+            <button class="calc-btn fn" data-val="Math.log10(">log</button>
+            <!-- Row 2 -->
+            <button class="calc-btn fn" data-val="Math.sqrt(">√</button>
+            <button class="calc-btn fn" data-val="Math.PI">π</button>
+            <button class="calc-btn fn" data-val="Math.E">e</button>
+            <button class="calc-btn fn" data-val="**">xʸ</button>
+            <button class="calc-btn fn" data-val="Math.abs(">|x|</button>
+            <!-- Row 3 -->
+            <button class="calc-btn fn" data-val="(">(</button>
+            <button class="calc-btn fn" data-val=")">)</button>
+            <button class="calc-btn op" data-val="%">%</button>
+            <button class="calc-btn op" data-action="clear">C</button>
+            <button class="calc-btn op" data-action="backspace">⌫</button>
+            <!-- Digits + ops -->
+            <button class="calc-btn num" data-val="7">7</button>
+            <button class="calc-btn num" data-val="8">8</button>
+            <button class="calc-btn num" data-val="9">9</button>
+            <button class="calc-btn op" data-val="/">&divide;</button>
+            <button class="calc-btn op" data-val="Math.factorial(">n!</button>
+
+            <button class="calc-btn num" data-val="4">4</button>
+            <button class="calc-btn num" data-val="5">5</button>
+            <button class="calc-btn num" data-val="6">6</button>
+            <button class="calc-btn op" data-val="*">&times;</button>
+            <button class="calc-btn fn" data-val="1/">1/x</button>
+
+            <button class="calc-btn num" data-val="1">1</button>
+            <button class="calc-btn num" data-val="2">2</button>
+            <button class="calc-btn num" data-val="3">3</button>
+            <button class="calc-btn op" data-val="-">−</button>
+            <button class="calc-btn fn" data-val="**2">x²</button>
+
+            <button class="calc-btn num wide" data-val="0">0</button>
+            <button class="calc-btn num" data-val=".">.</button>
+            <button class="calc-btn op" data-val="+">+</button>
+            <button class="calc-btn equals" data-action="equals">=</button>
+          </div>
+        </div>
+        <div class="calc-history">
+          <h3>History</h3>
+          <ul id="calcHistory"></ul>
+          <button id="clearHistory">Clear History</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GRAPH TAB ===== -->
+    <section class="tab-panel" id="tab-graph">
+      <div class="panel-header">
+        <h2>Function Graph Plotter</h2>
+      </div>
+      <div class="graph-wrap">
+        <div class="graph-controls">
+          <div class="graph-inputs" id="graphInputs">
+            <div class="graph-fn-row">
+              <span class="fn-label">f(x) =</span>
+              <input type="text" class="fn-input" placeholder="e.g. x**2 - 3*x + 2" value="x**2 - 3*x + 2" />
+              <input type="color" class="fn-color" value="#f0c040" />
+              <button class="rm-fn">✕</button>
+            </div>
+          </div>
+          <button id="addFn">+ Add Function</button>
+          <div class="graph-range">
+            <label>x: <input type="number" id="xMin" value="-10" /> to <input type="number" id="xMax" value="10" /></label>
+            <label>y: <input type="number" id="yMin" value="-10" /> to <input type="number" id="yMax" value="10" /></label>
+          </div>
+          <button id="plotBtn">Plot Graph</button>
+          <button id="resetGraph">Reset View</button>
+        </div>
+        <canvas id="graphCanvas"></canvas>
+      </div>
+    </section>
+
+    <!-- ===== QUIZ TAB ===== -->
+    <section class="tab-panel" id="tab-quiz">
+      <div class="panel-header">
+        <h2>Practice Quiz</h2>
+        <div class="quiz-meta">
+          <select id="quizTopic">
+            <option value="arithmetic">Arithmetic</option>
+            <option value="algebra">Algebra</option>
+            <option value="geometry">Geometry</option>
+            <option value="trigonometry">Trigonometry</option>
+            <option value="calculus">Calculus</option>
+          </select>
+          <button id="generateQuiz">Generate Quiz</button>
+        </div>
+      </div>
+      <div class="quiz-wrap">
+        <div id="quizArea">
+          <div class="quiz-placeholder">
+            <span>∫</span>
+            <p>Select a topic and click <strong>Generate Quiz</strong> to begin</p>
+          </div>
+        </div>
+        <div id="quizResult" class="hidden"></div>
+      </div>
+    </section>
+
+    <!-- ===== AI TUTOR TAB ===== -->
+    <section class="tab-panel" id="tab-ai">
+      <div class="panel-header">
+        <h2>AI Math Tutor</h2>
+        <span class="ai-badge">Powered by Claude</span>
+      </div>
+      <div class="ai-wrap">
+        <div class="ai-chat" id="aiChat">
+          <div class="ai-msg assistant">
+            <div class="ai-avatar">∑</div>
+            <div class="ai-bubble">
+              Hello! I'm your AI Math Tutor. Ask me anything — from basic arithmetic to university-level calculus. I'll explain step by step. 🎓
+            </div>
+          </div>
+        </div>
+        <div class="ai-input-area">
+          <div class="ai-suggestions">
+            <button class="suggest-btn">Solve x² - 5x + 6 = 0</button>
+            <button class="suggest-btn">Explain differentiation</button>
+            <button class="suggest-btn">What is Pythagoras theorem?</button>
+            <button class="suggest-btn">Find the area of a circle</button>
+          </div>
+          <div class="ai-input-row">
+            <textarea id="aiInput" placeholder="Type your math question here..." rows="2"></textarea>
+            <button id="aiSend">Send ➤</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
